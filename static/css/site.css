@@ -545,6 +545,7 @@ h1 em {
   gap: clamp(18px, 2.7vw, 38px);
   min-width: 0;
   margin-inline: auto;
+  white-space: nowrap;
 }
 
 .nav-links a,
@@ -2295,6 +2296,38 @@ h1 em {
   color: var(--ink-2);
 }
 
+/* NeurIPS poster session */
+
+.section.section-snaps {
+  padding-block: clamp(36px, 5vw, 72px);
+  border-block: 1px solid var(--line);
+}
+
+.snaps-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(5px, 1vw, 14px);
+  margin-top: clamp(18px, 2vw, 28px);
+}
+
+.snaps-row a {
+  overflow: hidden;
+  border-radius: clamp(4px, 0.6vw, 8px);
+  cursor: zoom-in;
+}
+
+.snaps-row img {
+  width: 100%;
+  height: auto;
+  min-height: 54px;
+  object-fit: cover;
+  transition: transform 180ms ease;
+}
+
+.snaps-row a:is(:hover, :focus-visible) img {
+  transform: scale(1.04);
+}
+
 /* Footer */
 
 .site-footer {
@@ -2448,6 +2481,23 @@ h1 em {
   height: auto;
   margin-inline: auto;
   background: var(--white);
+}
+
+.lightbox.lightbox-photo {
+  width: fit-content;
+  max-width: 94vw;
+  height: fit-content;
+}
+
+.lightbox-photo .lightbox-stage {
+  padding: 0;
+}
+
+.lightbox-photo .lightbox-stage img {
+  min-width: 0;
+  max-width: 100%;
+  max-height: calc(92vh - 60px);
+  max-height: calc(92dvh - 60px);
 }
 
 /* Clean monochrome page theme. The animated accelerator illustration keeps its
@@ -2683,27 +2733,6 @@ body svg text {
     display: none;
   }
 
-  .nav-inner {
-    width: 100%;
-  }
-
-  .nav-mark,
-  .nav-paper {
-    display: none;
-  }
-
-  .nav-links {
-    justify-content: flex-start;
-    width: 100%;
-    overflow-x: auto;
-    padding-inline: 18px;
-    scrollbar-width: none;
-  }
-
-  .nav-links::-webkit-scrollbar {
-    display: none;
-  }
-
   .split-intro {
     grid-template-columns: 1fr;
     gap: 27px;
@@ -2823,6 +2852,31 @@ body svg text {
 
   .task-outcome span {
     margin-top: 6px;
+  }
+}
+
+@media (max-width: 1040px) {
+  .nav-inner {
+    width: 100%;
+  }
+
+  .nav-mark,
+  .nav-paper {
+    display: none;
+  }
+
+  .nav-links {
+    justify-content: flex-start;
+    justify-content: safe center;
+    gap: max(16px, 1.9vw);
+    width: 100%;
+    overflow-x: auto;
+    padding: 10px 18px;
+    scrollbar-width: none;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
   }
 }
 
@@ -3188,11 +3242,6 @@ body svg text {
   }
 
   .lightbox-original {
-    font-size: 0;
-  }
-
-  .lightbox-original::after {
-    content: "PNG";
     font-size: 0.64rem;
   }
 

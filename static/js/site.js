@@ -11,9 +11,15 @@
     .map((link) => document.querySelector(link.getAttribute('href')))
     .filter(Boolean);
 
-  const setActiveLink = (id) => {
+  let observedSection;
+  let atPageEnd = false;
+
+  const updateActiveLink = () => {
+    // The short photo section may never reach the observer on tall screens.
+    const section = atPageEnd ? observedSections.at(-1) : observedSection;
+    if (!section) return;
     navLinks.forEach((link) => {
-      const active = link.getAttribute('href') === `#${id}`;
+      const active = link.getAttribute('href') === `#${section.id}`;
       link.classList.toggle('active', active);
       if (active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -26,7 +32,10 @@
         .filter((entry) => entry.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
 
-      if (visible[0]) setActiveLink(visible[0].target.id);
+      if (visible[0]) {
+        observedSection = visible[0].target;
+        updateActiveLink();
+      }
     }, {
       rootMargin: '-20% 0px -62% 0px',
       threshold: [0, 0.15, 0.4]
@@ -42,6 +51,11 @@
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
     const progress = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
     progressBar.style.transform = `scaleX(${progress})`;
+    const reachedEnd = scrollable > 0 && window.scrollY >= scrollable - 1;
+    if (reachedEnd !== atPageEnd) {
+      atPageEnd = reachedEnd;
+      updateActiveLink();
+    }
     progressFrame = null;
   };
 
@@ -278,8 +292,9 @@
         event.preventDefault();
         lightboxTrigger = link;
         const title = link.dataset.title || 'Research figure';
+        lightbox.classList.toggle('lightbox-photo', link.dataset.lightbox === 'photo');
         lightboxImage.src = link.href;
-        lightboxImage.alt = title;
+        lightboxImage.alt = link.querySelector('img')?.alt || title;
         lightboxTitle.textContent = title;
         lightboxOriginal.href = link.href;
         document.body.classList.add('lightbox-open');
